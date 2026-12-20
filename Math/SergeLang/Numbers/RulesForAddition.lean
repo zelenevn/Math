@@ -17,4 +17,12 @@ example (a b c d : Int) : (a + b) + (c + d) = (a + d) + (b + c) :=
       _ = a + (d + (b + c)) := by rw [Int.add_comm (b + c) d]
       _ = (a + d) + (b + c) := (Int.add_assoc a d (b + c)).symm
 
+example (a b c d : Int) : (a + b) + (c + d) = (a + c) + (b + d) :=
+    calc (a + b) + (c + d)
+        = a + (b + (c + d)) := Int.add_assoc a b (c + d)
+        _ = a + (b + (d + c)) := by rw [Int.add_comm c d]
+        _ = a + ((b + d) + c) := by rw [<- Int.add_assoc b d c]
+        _ = a + (c + (b + d)) := by rw [Int.add_comm (b + d) c]
+        _ = (a + c) + (b + d) := (Int.add_assoc a c (b + d)).symm
+
 end SergeLang.Numbers.RulesForAddition
