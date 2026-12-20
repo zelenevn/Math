@@ -10,14 +10,14 @@ import Mathlib
 -/
 namespace SergeLang.Numbers.RulesForAddition
 
-example (a b c d : Int) : (a + b) + (c + d) = (a + d) + (b + c) :=
+public theorem exercise_1 (a b c d : Int) : (a + b) + (c + d) = (a + d) + (b + c) :=
   calc (a + b) + (c + d)
         = a + (b + (c + d)) := Int.add_assoc a b (c + d)
       _ = a + ((b + c) + d) := by rw [← Int.add_assoc b c d]
       _ = a + (d + (b + c)) := by rw [Int.add_comm (b + c) d]
       _ = (a + d) + (b + c) := (Int.add_assoc a d (b + c)).symm
 
-example (a b c d : Int) : (a + b) + (c + d) = (a + c) + (b + d) :=
+public theorem exercise_2 (a b c d : Int) : (a + b) + (c + d) = (a + c) + (b + d) :=
     calc (a + b) + (c + d)
         = a + (b + (c + d)) := Int.add_assoc a b (c + d)
         _ = a + (b + (d + c)) := by rw [Int.add_comm c d]
